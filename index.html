@@ -12,12 +12,16 @@
       <a href="about.html">About</a>
       <a href="projects.html">Projects</a>
     </nav>
-    <h1>Shukur Ismayilov</h1> 
-    <img src="profilepic.jpg" alt="Profile photo" class="profile" />
+    <h1>Shukur Ismayilov</h1>
+    <div class="slider" aria-label="Photo slideshow">
+      <button id="previous" type="button" aria-label="Previous image">Previous</button>
+      <img id="slide-image" src="20231115_152558_816dde26-3dc3-457d-b659-e3775b099759.jpg" alt="Gallery image 1 of 17" />
+      <button id="next" type="button" aria-label="Next image">Next</button>
+      <span id="slide-count" aria-live="polite">1 / 17</span>
+    </div>
     <p>I love cars. I love internal combustion engines. I love science. I love animals. I love videogames. I love knives. I love combat sports.</p>
 
     <footer>
-    
       <a href="https://github.com/ShukurIsmayilov/Shukurismayilov.github.io" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
         <i class="fa-brands fa-github"></i>
       </a>
@@ -26,5 +30,39 @@
       </a>
     </footer>
 
+    <script>
+      const slides = [
+        "20231115_152558_816dde26-3dc3-457d-b659-e3775b099759.jpg",
+        "20241108_180801.jpg",
+        "20260531_174614.jpg",
+        "20260601_162257.jpg",
+        "20260607_202203.jpg",
+        "20260630_134430.jpg",
+        "20260730_021911.jpg",
+        "20260810_075002.jpg",
+        "20260810_084210.jpg",
+        "20260813_011257.jpg",
+        "20261014_132448.jpg",
+        "20261022_112833.jpg",
+        "IMG-20260218-WA0000.jpeg",
+        "IMG-20260922-WA0010.jpeg",
+        "itessentialscert.jpg",
+        "profilepic.jpg",
+        "pythoncert.jpg"
+      ];
+      let currentSlide = 0;
+      const slideImage = document.getElementById("slide-image");
+      const slideCount = document.getElementById("slide-count");
+
+      function showSlide(index) {
+        currentSlide = (index + slides.length) % slides.length;
+        slideImage.src = slides[currentSlide];
+        slideImage.alt = `Gallery image ${currentSlide + 1} of ${slides.length}`;
+        slideCount.textContent = `${currentSlide + 1} / ${slides.length}`;
+      }
+
+      document.getElementById("previous").addEventListener("click", () => showSlide(currentSlide - 1));
+      document.getElementById("next").addEventListener("click", () => showSlide(currentSlide + 1));
+    </script>
   </body>
 </html>
